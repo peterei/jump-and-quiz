@@ -22,8 +22,8 @@ const qs = [
   },
   {
     title: "NIVEAU 02 · HISTOIRE DE L'INFORMATIQUE",
-    sub: "Le Mur Infranchissable de Turing",
-    hint: "Le Mur de Turing bloque le passage direct au sol ! Grimpe l'échelle jusqu'en haut,\nrampe sous la banderole [↓], puis descends par les paliers suspendus.",
+    sub: "Le Parcours Aérien",
+    hint: "Un parcours aérien ! Saute sur la première dalle, traverse le gouffre toxique, grimpe l'échelle, rampe sous le tuyau [↓] et saute de plateforme en plateforme jusqu'à la sortie.",
     q: "Quel mathématicien a imaginé en 1950 un test pour évaluer si une machine est 'intelligente' ?",
     a: ["Ada Lovelace", "Alan Turing", "John von Neumann", "Claude Shannon"],
     c: 1,
@@ -473,9 +473,11 @@ function update() {
           p.vy = 0;
         }
       } else if (isOverhead) {
-        if (pTop < b.y + b.h && pBottom > b.y && p.x + p.w > b.x && p.x < b.x + b.w) {
-          if (p.vx > 0) p.x = b.x - p.w;
-          if (p.vx < 0) p.x = b.x + b.w;
+        if (!p.duck) { // Only block horizontally if not ducking
+          if (pTop < b.y + b.h && pBottom > b.y && p.x + p.w > b.x && p.x < b.x + b.w) {
+            if (p.vx > 0) p.x = b.x - p.w;
+            if (p.vx < 0) p.x = b.x + b.w;
+          }
         }
       } else if (b.type === "platform" || b.type === "ladder") {
         // standard passage
